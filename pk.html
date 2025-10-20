@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday to My Amazing Boyfriend!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e, #ffafaf);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            position: relative;
+            padding: 30px;
+            text-align: center;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .header {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        h1 {
+            color: #ff6b6b;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .subtitle {
+            color: #555;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+
+        .heart {
+            color: #ff6b6b;
+            animation: heartbeat 1.5s ease infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.2); }
+            10% { transform: scale(1.1); }
+            15% { transform: scale(1.3); }
+            50% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        .message-container {
+            background: #fff9f9;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: #ff6b6b;
+        }
+
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #444;
+            margin-bottom: 15px;
+        }
+
+        .signature {
+            text-align: right;
+            font-weight: bold;
+            color: #ff6b6b;
+            font-size: 1.2rem;
+            margin-top: 20px;
+        }
+
+        .interactive-section {
+            margin: 30px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            margin: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .button:hover {
+            background: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.6);
+        }
+
+        .hidden-message {
+            display: none;
+            background: #ffe6e6;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            animation: fadeIn 1s ease;
+            width: 100%;
+            text-align: left;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .memories-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .memory {
+            width: 150px;
+            height: 150px;
+            border-radius: 10px;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .memory:hover {
+            transform: scale(1.05);
+        }
+
+        .memory i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .memory-content {
+            text-align: center;
+            padding: 10px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #777;
+            font-style: italic;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff6b6b;
+            opacity: 0.7;
+            animation: float 6s ease-in infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .countdown-item {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            min-width: 80px;
+        }
+
+        .countdown-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+
+        .countdown-label {
+            font-size: 0.8rem;
+            color: #777;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .memory {
+                width: 130px;
+                height: 130px;
+            }
+            
+            .countdown {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .memory {
+                width: 100px;
+                height: 100px;
+                font-size: 0.9rem;
+            }
+            
+            .button {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="floating-hearts" id="heartsContainer"></div>
+            
+            <div class="header">
+                <h1>Happy Birthday, Mr. Karikan! <span class="heart">❤️</span></h1>
+                <p class="subtitle">To the most amazing man in my life</p>
+            </div>
+            
+            <div class="message-container">
+                <p class="message">My dearest Love,</p>
+                <p class="message">On this special day, I want you to know how incredibly grateful I am to have you in my life. You are my sunshine on cloudy days, my comfort in difficult times, and my greatest joy every single day.</p>
+                <p class="message">Your smile lights up my world, your laughter is my favorite melody, and your love is the greatest gift I've ever received. I cherish every moment we spend together and look forward to creating countless more beautiful memories with you.</p>
+                <p class="message">Today, I wish you all the happiness, success, and love that you truly deserve. May this year bring you closer to your dreams and fill your life with wonderful experiences.</p>
+                <p class="message">Thank you for being you - kind, loving, supportive, and absolutely wonderful in every way.</p>
+                <p class="signature">With all my love,<br>Yours Miss. Meshram </p>
+            </div>
+            
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="years">0</div>
+                    <div class="countdown-label">Years Together</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="months">0</div>
+                    <div class="countdown-label">Months of Joy</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">0</div>
+                    <div class="countdown-label">Days of Love</div>
+                </div>
+            </div>
+            
+            <div class="memories-container">
+                <div class="memory" id="memory1">
+                    <div class="memory-content">
+                        <i class="fas fa-heart"></i>
+                        <div>Our First Date</div>
+                    </div>
+                </div>
+                <div class="memory" id="memory2">
+                    <div class="memory-content">
+                        <i class="fas fa-star"></i>
+                        <div>Special Moments</div>
+                    </div>
+                </div>
+                <div class="memory" id="memory3">
+                    <div class="memory-content">
+                        <i class="fas fa-laugh-beam"></i>
+                        <div>Laughter Together</div>
+                    </div>
+                </div>
+                <div class="memory" id="memory4">
+                    <div class="memory-content">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        <div>Your Support</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="interactive-section">
+                <button class="button" id="specialMessageBtn">
+                    <i class="fas fa-gift"></i> Open My Special Message
+                </button>
+                <div class="hidden-message" id="specialMessage">
+                    <p>Happy Birthday My Love 💐
+
+                            Today is a special day, not just because it's your birthday, but because the world was blessed with someone as beautiful, strong, and special as you. I want you to know that even if things aren't perfect right now, your life means so much to me and to everyone around you. You are truly one of a kind, and I thank God every day for bringing you into my life.
+
+                            I love you so much, and I mean that from the deepest part of my heart. No matter what life brings, I'll always be here to support you, to care for you, and to walk this journey with you. You are not alone, and you'll never be alone—I'm with you, always.
+
+                            My prayer for you today is that God blesses you with peace, joy, and strength to overcome every challenge. May He open doors that no one can shut, and may your heart be filled with hope, happiness, and love not just today, but always.
+
+                            Please don't ever forget how special you are. You're a light, even when you don't feel it. You inspire me more than you know, and I believe in you endlessly.
+
+                            Enjoy your day, My Love. You deserve the very best. </p>
+                    <p>My love, every day with you feels like a blessing. You've shown me what true love means - it's in the way you hold my hand, the way you listen to my stories, and the way you always know how to make me smile.</p>
+                    <p>I promise to stand by your side through all of life's adventures, to support your dreams, and to love you more with each passing day. You are my everything.</p>
+                    <p>Happy birthday to the man who makes my heart skip a beat!</p>
+                </div>
+                
+                <button class="button" id="loveReasonsBtn">
+                    <i class="fas fa-heart"></i> Reasons I Love You
+                </button>
+                <div class="hidden-message" id="loveReasons">
+                    <p>Here are just a few of the countless reasons I love you:</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Your kind and generous heart</li>
+                        <li>The way you make me laugh</li>
+                        <li>Your unwavering support</li>
+                        <li>Your beautiful smile</li>
+                        <li>How you always know what to say</li>
+                        <li>The way you look at me</li>
+                        <li>Your passion for life</li>
+                        <li>How safe I feel with you</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>Made with <span class="heart">❤️</span> for the most wonderful man in the world</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHearts() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            const heartCount = 15;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        // Special message button
+        document.getElementById('specialMessageBtn').addEventListener('click', function() {
+            const message = document.getElementById('specialMessage');
+            if (message.style.display === 'block') {
+                message.style.display = 'none';
+                this.innerHTML = '<i class="fas fa-gift"></i> Open My Special Message';
+            } else {
+                message.style.display = 'block';
+                this.innerHTML = '<i class="fas fa-gift"></i> Close Message';
+                createHearts();
+            }
+        });
+
+        // Love reasons button
+        document.getElementById('loveReasonsBtn').addEventListener('click', function() {
+            const reasons = document.getElementById('loveReasons');
+            if (reasons.style.display === 'block') {
+                reasons.style.display = 'none';
+                this.innerHTML = '<i class="fas fa-heart"></i> Reasons I Love You';
+            } else {
+                reasons.style.display = 'block';
+                this.innerHTML = '<i class="fas fa-heart"></i> Hide Reasons';
+            }
+        });
+
+        // Memory interactions
+        document.querySelectorAll('.memory').forEach(memory => {
+            memory.addEventListener('click', function() {
+                const memories = [
+                    "Remember our first date? I was so nervous but you made me feel comfortable instantly.",
+                    "I'll never forget that time we stayed up all night talking. It was then I knew you were special.",
+                    "Your laughter is my favorite sound in the world. It brightens even my darkest days.",
+                    "Through all challenges, you've stood by me. Your support means everything to me."
+                ];
+                
+                const index = Array.from(this.parentNode.children).indexOf(this);
+                this.style.background = 'linear-gradient(45deg, #a8e6cf, #dcedc1)';
+                this.style.color = '#555';
+                
+                // Show memory message
+                alert(memories[index]);
+                
+                // Reset after 2 seconds
+                setTimeout(() => {
+                    this.style.background = 'linear-gradient(45deg, #ff9a9e, #fad0c4)';
+                    this.style.color = 'white';
+                }, 2000);
+            });
+        });
+
+        // Countup timer (time since your anniversary)
+        function startCountup() {
+            // Your anniversary date - July 25, 2024
+            const startDate = new Date('2024-07-25');
+            
+            function updateCountup() {
+                const now = new Date();
+                const diffTime = Math.abs(now - startDate);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                const diffMonths = Math.floor(diffDays / 30);
+                const diffYears = Math.floor(diffMonths / 12);
+                
+                document.getElementById('years').textContent = diffYears;
+                document.getElementById('months').textContent = diffMonths % 12;
+                document.getElementById('days').textContent = diffDays % 30;
+            }
+            
+            updateCountup();
+            setInterval(updateCountup, 1000 * 60 * 60 * 24); // Update daily
+        }
+
+        // Initialize everything when page loads
+        window.onload = function() {
+            createHearts();
+            startCountup();
+        };
+    </script>
+</body>
+</html>
